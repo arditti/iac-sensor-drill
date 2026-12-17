@@ -1,0 +1,15 @@
+name: fmt
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  fmt:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform fmt -check -recursive
+      - run: terraform -chdir=internal/service/cloudfront init -backend=false
+      - run: terraform -chdir=internal/service/cloudfront validate
